@@ -68,6 +68,8 @@ BOURDON copies these, because they are what make piping sound like piping:
 
 ## The pipes
 
+<p align="center"><img src="screenshots/home.png" width="320" alt="HOME: three drones filling with air, each its note; the pipe's name and country; the chanter's note and its finger holes"></p>
+
 Knob 1 on HOME. Turning it sets the **drones**, the **key** and **CONCERT** (the pipe's own pitch), the **ORNAMENT**, **LET
 GO** and the **PARTNER** as that tradition has them, and the scale **PIPE'S OWN** becomes its chanter scale. Change any of
 them afterwards. The tunings are approximations: real pipes differ from maker to maker and from player to player.
@@ -90,6 +92,8 @@ them afterwards. The tunings are approximations: real pipes differ from maker to
 
 ## The scale, PURE and CONCERT (GLO)
 
+<p align="center"><img src="screenshots/glo.png" width="320" alt="GLO: the key and the scale on a keyboard, PURE lit; KEY, SCALE, SCALE ON and PURE"> <img src="screenshots/glo2.png" width="320" alt="GLO 2: TEMPO, CONCERT, MIDI CH and SYNC"></p>
+
 - **KEY**: the tonic. The drones are tuned to it.
 - **SCALE**: 49 scales. The first, **PIPE'S OWN**, is the chanter scale of the PIPE on HOME, with its own cents. The rest
   are BUOY's 48 (the classics, the modes, pentatonics, ragas, maqam-like, Japanese, just intonation...).
@@ -102,6 +106,8 @@ them afterwards. The tunings are approximations: real pipes differ from maker to
 - **CONCERT** (GLO 2): the whole instrument up or down, −50 .. +50 cents. The pipes set it (HIGHLAND: +45).
 
 ## EDIT: CHANTER and DRONES
+
+<p align="center"><img src="screenshots/edit.png" width="320" alt="EDIT CHANTER: two cycles of the chanter engine's wave; ENGINE, VOWEL, NARROW and PARTNER"> <img src="screenshots/drones.png" width="320" alt="EDIT DRONES: the drones' wave and their three levels; ENGINE, SPREAD, BRIGHT and BAG"></p>
 
 The chanter (and its partner) has one engine, the drones another. ALGORITHM changes the engine of the part on the
 page. None of them is a reed: they are synth sounds chosen to sit well over a drone.
@@ -123,6 +129,8 @@ The picture shows two cycles of the wave the engine makes right now.
 
 ## EDIT: TUNING
 
+<p align="center"><img src="screenshots/tuning.png" width="320" alt="EDIT TUNING: the drones on a line of pitches from C1 to C7, the scale as ticks, the keyboard's range; DRONE 1, 2, 3 and BEAT"></p>
+
 **DRONE 1, 2, 3**: each drone's note, from the tonic three octaves down to the fifth above it: the tonic, the minor and
 major third, the fourth, the fifth, in every octave, or OFF. The row shows the note and the interval. Changing it while
 the drone sounds, it slides to its new note, as a piper's hands slide a drone's tuning slide. **BEAT**: drone 2 a little
@@ -132,6 +140,8 @@ The picture: the drones on a line from C1 to C7, the scale's notes as ticks, the
 note on it.
 
 ## ENV and the ornaments
+
+<p align="center"><img src="screenshots/env.png" width="320" alt="ENV CHANTER: a grace note, then the note; ATTACK, RELEASE, GRACE and LET GO"></p>
 
 **ATTACK** and **RELEASE** of the chanter; **GRACE** (8 to 80 ms: how long each grace note lasts); **LET GO**: **STOP**
 (silence), **HOLD** (the last note goes on), **GROUND** (it falls to the tonic and stays there).
@@ -153,6 +163,8 @@ Falling back to a key you still hold has no ornament: only a new key does.
 
 ## FX, LFO
 
+<p align="center"><img src="screenshots/fx.png" width="320" alt="SPACE: the room and the echo; SPACE, REVERB, ECHO TIME and ECHO"> <img src="screenshots/lfo.png" width="320" alt="LFO ON: the wave; TARGET, RATE, DEPTH and SHAPE"></p>
+
 **SPACE**: a room to a glen (the reverb's size and its tail). **REVERB**: how much. **ECHO TIME** (1/16 to 1/2, at the
 tempo) and **ECHO**: how much, and the more, the more repeats.
 
@@ -161,7 +173,15 @@ swells and fades), **BEAT** (the drones drift in and out of tune against each ot
 let go: everything a little flat and quieter on the squeeze). RATE 0.02–10 Hz, DEPTH, SHAPE (SINE, TRIANGLE, SQUARE,
 RANDOM).
 
+## ARP
+
+<p align="center"><img src="screenshots/arp.png" width="320" alt="ARP ON: the pattern going up; PATTERN, RATE, RANGE and GATE"></p>
+
+PATTERN, RATE, RANGE, GATE. **ARP again**: on / off. The ornament plays on every arpeggio note.
+
 ## SEQ and the motion lanes
+
+<p align="center"><img src="screenshots/seq.png" width="320" alt="SEQ: the notes and a motion lane; RATE, GATE, LENGTH and MOTION"></p>
 
 As in LARSEN: **REC** with the transport stopped, then keys: notes, one step each (**SEL**: a rest). **PLAY**. With PLAY
 running and REC on, every knob you turn is recorded into one of **4 motion lanes** and played back on every pass.
