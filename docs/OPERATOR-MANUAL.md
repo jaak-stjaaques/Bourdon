@@ -1,5 +1,9 @@
 # BOURDON operator manual
 
+## The idea in one minute
+
+<p align="center"><img src="screenshots/boot.png" width="320" alt="The boot screen: three long steady lines in gold, copper and violet, a dotted honey flight path above them ending in a small bumblebee"></p>
+
 BOURDON is a synth you **play like a bagpipe**, without sounding like one. A bagpipe is two things at once: a
 **chanter**, the pipe that plays the melody, one note at a time, and **drones**, pipes that hold one or more notes under
 everything, as long as there is air in the bag. BOURDON keeps that way of playing and gives it synth engines instead
