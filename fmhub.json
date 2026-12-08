@@ -1,0 +1,12 @@
+{
+  "what": "A synth played like a bagpipe, not sounding like one. A chanter with grace notes in front of its notes over three drones, tuned as 13 pipes from around the world tune them (Highland, Uilleann, Gaida, Zampogna, Mezwed...). SEL fills the bag: the drones strike in one by one and wail out. Four synth engines (fold, formant, swarm, FM), a partner chanter, pure intonation, drone beating, a scale at the end you can switch off.",
+  "kinds": [
+    "synth",
+    "experimental"
+  ],
+  "play": "https://joakimeriksson.github.io/fm1-emu/",
+  "cheat": "https://github.com/jaak-stjaaques/Bourdon/blob/main/docs/OPERATOR-MANUAL.md",
+  "image": "docs/fmhub-card.png",
+  "color": "#F6BE40",
+  "sounds": "presets"
+}

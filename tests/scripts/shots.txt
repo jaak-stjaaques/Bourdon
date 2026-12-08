@@ -1,0 +1,67 @@
+# The screenshots of docs/screenshots and the hub card: tests/run_host.sh tests/scripts/shots.txt (BOURDON)
+# boot 900, home 2600, edit (chanter) 3300, edit (drones) 3700, tuning 4100, env 4500, fx 4900, lfo 5500, arp 6600,
+# seq (notes and motion) 13000, glo 13400, glo 2 13700
+# buttons: 0 OCT- 1 OCT+ 2 FX 3 SEL 4 ENV 5 LFO 6 EDIT 7 GLO 8 HOME 9 SAVE 10 ARP 11 SEQ 12 PLAY 13 REC
+# encoders: 0 SELECT 1 ALGORITHM 2..5 KNOB1..4 6 PRESETS
+# keys: bit 0 = F3; HIGHLAND stands on A# (bit 5 = A#3, bit 17 = A#4)
+900 shot
+1000 btn 3
+1200 keys 0x20000
+1700 keys 0x80000
+2200 keys 0x200000
+2600 shot
+2700 keys 0x100000
+3000 btn 6
+3300 shot
+3400 btn 6
+3700 shot
+3800 btn 6
+4100 shot
+4200 btn 4
+4500 shot
+4600 btn 2
+4900 shot
+5000 btn 5
+5100 btn 5
+5200 enc 4 10
+5500 shot
+5550 keys 0
+5600 btn 10
+5700 btn 10
+5800 keys 0x224000
+6600 shot
+6700 keys 0
+6800 btn 10
+6900 btn 10
+7000 btn 13
+7100 keys 0x20000
+7200 keys 0
+7300 keys 0x80000
+7400 keys 0
+7500 btn 3
+7600 keys 0x200000
+7700 keys 0
+7800 keys 0x100000
+7900 keys 0
+8000 btn 13
+8100 btn 12
+8200 btn 13
+8300 btn 8
+8400 enc 3 -14
+8700 enc 3 14
+9000 enc 3 -14
+9300 enc 3 14
+9600 enc 5 2
+9900 enc 5 -2
+10200 enc 5 3
+10500 enc 5 -3
+11700 btn 13
+11800 btn 11
+13000 shot
+13100 btn 12
+13200 btn 7
+13400 shot
+13500 btn 7
+13700 shot
+13800 btn 3
+16000 end
