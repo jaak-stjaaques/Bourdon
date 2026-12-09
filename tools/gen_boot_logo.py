@@ -3,9 +3,8 @@
 """Draw SKIRL's boot logo and pack it into a small RGB565 run-length bitmap: assets/skirl-boot.png
 (240 x 240), assets/logo.png (480 x 480) and firmware/gen/skirl_boot_logo.h (what the firmware draws).
 
-The logo: three long, steady lines, each in its drone's colour, held under everything; above them a melody flies, a
-honey line that dips and climbs with little flicks before its notes (the grace notes), and at its end its highest
-note breaks into a cry: the skirl, a bright note with three short rays."""
+The logo: three long, steady lines, each in its drone's colour, held under everything; above them one
+honey note held long, its vibrato growing, that breaks off into dots fading away: the skirl dying out."""
 
 import math
 from itertools import groupby
@@ -47,28 +46,14 @@ for k, (y, w) in enumerate(((112, 3.0), (124, 4.0), (137, 5.2))):
     d.ellipse([P(x0 - w / 2, y - w / 2), P(x0 + w / 2, y + w / 2)], fill=c)
     d.ellipse([P(x1 - w / 2, y - w / 2), P(x1 + w / 2, y + w / 2)], fill=c)
 
-# the melody: a line over the drones that climbs, two loops in it, drawn as a dotted trail that grows brighter
-pts = []
-N = 900
-for i in range(N + 1):
-    t = i / N
-    x = 40 + 140 * t - 15 * math.sin(4 * math.pi * t)
-    y = 86 - 34 * t + 13 * math.cos(4 * math.pi * t) - 13
-    pts.append((x, y))
-dist = 0.0
-for (ax, ay), (bx_, by_) in zip(pts, pts[1:]):
-    dist += math.hypot(bx_ - ax, by_ - ay)
-    if dist % 7 < 3.6:
-        f = 0.35 + 0.65 * (ax - 25) / 160
-        d.line([P(ax, ay), P(bx_, by_)], fill=mix(HONEY, min(1, f)), width=round(2.2 * S))
-# the skirl at the end: the highest note, bright, and three short rays fanning out from it (a cry)
-bx, by = pts[-1]
-d.ellipse([P(bx - 5, by - 5), P(bx + 5, by + 5)], fill=HONEY)
-for ang, ln in ((-70, 14), (-35, 18), (0, 14)):
-    a_ = math.radians(ang)
-    sx, sy = bx + 9 * math.cos(a_), by + 9 * math.sin(a_)
-    ex, ey = bx + (9 + ln) * math.cos(a_), by + (9 + ln) * math.sin(a_)
-    d.line([P(sx, sy), P(ex, ey)], fill=mix(HONEY, 0.85), width=round(2.4 * S))
+# the chanter: one long held note above the drones, its vibrato growing as it is held, then breaking off into
+# dots that fade away (the skirl dying out)
+held = [(34 + t * 110, 70 + 3.5 * math.sin(t * 40) * t) for t in [i / 400 for i in range(401)]]
+d.line([P(x, y) for x, y in held], fill=HONEY, width=round(3.6 * S), joint="curve")
+d.ellipse([P(34 - 1.8, 70 - 1.8), P(34 + 1.8, 70 + 1.8)], fill=HONEY)
+for k in range(9):
+    x, r = 150 + k * 6.2, 2.6 - k * 0.22
+    d.ellipse([P(x - r, 70 - r), P(x + r, 70 + r)], fill=mix(HONEY, 1 - k * 0.1))
 
 # the name, spaced
 font = ImageFont.truetype(str(root / "assets/fonts/IBMPlexMono-Medium.ttf"), 24 * S)

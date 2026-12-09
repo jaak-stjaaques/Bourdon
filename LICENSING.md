@@ -17,7 +17,7 @@ complete source under the same licence too.
 - The ideas it plays with belong to everyone: the bagpipes of Scotland, Ireland, Galicia, Bulgaria, Italy,
   Northumbria, France, Sweden, Bohemia, Slovakia, Punjab, Tunisia and the Aegean, their pipers and their ornaments;
   wavefolding, the formant (VOSIM-like) pulse, the supersaw swarm, FM; the Schroeder reverb.
-- The boot screen is [three steady lines and a melody that climbs into a cry above them](assets/skirl-boot.png)
+- The boot screen is [three steady lines and a long held note above them, fading into dots](assets/skirl-boot.png)
   (`assets/logo.png`), drawn by `tools/gen_boot_logo.py`; it replaces Dinghy's logo.
 
 ## Who made what (Dinghy)

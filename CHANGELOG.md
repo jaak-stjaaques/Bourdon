@@ -3,7 +3,7 @@
 ## 0.0.1
 
 The first SKIRL, on Dinghy (taken from LARSEN 0.0.1's platform). Named BOURDON until its release: another FM-1
-firmware already has that name, so it is SKIRL, with a new boot logo (the melody ends in a cry, not a bumblebee).
+firmware already has that name, so it is SKIRL, with a new boot logo (a long held note fading into dots, no bumblebee).
 
 - **A chanter over three drones**: the melody one note at a time (the newest key on top, the held ones come back), the
   drones tuned to the key. **SEL fills the bag**: the drones strike in one after the other, rising into tune; SEL again

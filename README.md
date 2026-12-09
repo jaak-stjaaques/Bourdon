@@ -1,7 +1,7 @@
 # SKIRL
 
 <p align="center">
-  <img src="docs/screenshots/boot.png" width="320" alt="SKIRL boot screen: three long steady lines in gold, copper and violet, a dotted honey melody above them that climbs into a cry">
+  <img src="docs/screenshots/boot.png" width="320" alt="SKIRL boot screen: three long steady lines in gold, copper and violet, above them one long honey note whose vibrato grows, breaking into dots that fade away">
   <img src="docs/screenshots/home.png" width="320" alt="HOME page: three drones filling with air, each its note; the pipe's name and country; the chanter's note and its finger holes; PIPE, DRONES, CHANTER, ORNAMENT">
 </p>
 <p align="center">

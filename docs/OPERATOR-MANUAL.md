@@ -2,7 +2,7 @@
 
 ## The idea in one minute
 
-<p align="center"><img src="screenshots/boot.png" width="320" alt="The boot screen: three long steady lines in gold, copper and violet, a dotted honey melody above them that climbs into a cry"></p>
+<p align="center"><img src="screenshots/boot.png" width="320" alt="The boot screen: three long steady lines in gold, copper and violet, above them one long honey note whose vibrato grows, breaking into dots that fade away"></p>
 
 SKIRL is a synth you **play like a bagpipe**, without sounding like one. A bagpipe is two things at once: a
 **chanter**, the pipe that plays the melody, one note at a time, and **drones**, pipes that hold one or more notes under
