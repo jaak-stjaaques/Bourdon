@@ -58,13 +58,13 @@ BOARD = "fm1"                       # fm1 (default) or smk37: BOARD env or --boa
 BOARD_PREFIX = {"fm1": "FM-1_99", "smk37": "SMK-37 Pro_99"}   # identity: prefix + minor (0: a dev build)
 BOARD_DEFS = {"fm1": [], "smk37": ["-DBOARD_SMK37=1"]}
 MODELS = {"pro": "SMK-37 Pro", "elite": "SMK-37 Elite", "mke": "MKE-P37"}   # smk37: one keyboard, three names
-DATA_FAMILY = "BOURDON"               # the SMK store's owner tag (store.h): 1..7 of A-Z 0-9
-SCREEN_NAME = "BOURDON"               # the update loader's screen (FM-1, ldr_screen.c): the name and its colour (RGB565)
+DATA_FAMILY = "SKIRL"               # the SMK store's owner tag (store.h): 1..7 of A-Z 0-9
+SCREEN_NAME = "SKIRL"               # the update loader's screen (FM-1, ldr_screen.c): the name and its colour (RGB565)
 SCREEN_COLOUR = 0xF5E8              # the honey, #F6BE40
-FM1_PRODUCT = "FM-1_731852"         # BOURDON keeps this identity across releases
+FM1_PRODUCT = "FM-1_731852"         # SKIRL keeps this identity across releases
 PRODUCT = FM1_PRODUCT
 VERSION = "0.0.1"                   # APP_VER (a release build: --release X.Y)
-# BOURDON's versions count up in the last place: 0.0.1, 0.0.2 ... The `build` branch keeps bourdon_VERSION.fwsc.
+# SKIRL's versions count up in the last place: 0.0.1, 0.0.2 ... The `build` branch keeps skirl_VERSION.fwsc.
 
 
 def toolchain():
@@ -321,14 +321,14 @@ def main():
         BOARD_PREFIX[BOARD] = BOARD_PREFIX[BOARD].replace(MODELS["pro"], MODELS[model])
         suffix += "-" + model
     PRODUCT = FM1_PRODUCT if BOARD == "fm1" else BOARD_PREFIX[BOARD] + "0"
-    name = f"bourdon{suffix}.fwsc"
+    name = f"skirl{suffix}.fwsc"
     if a.release:                   # one digit each: the identity has room for two (X.Y; a .Z only in the text)
         m = re.fullmatch(r"(\d)\.(\d)(\.\d)?(-[A-Za-z0-9]+)?", a.release)
         if not m:
             raise SystemExit(f"--release {a.release}: use X.Y, X.Y.Z or X.Y-suffix, one digit each")
         PRODUCT = FM1_PRODUCT if BOARD == "fm1" else BOARD_PREFIX[BOARD] + m[2]
         VERSION = m[1] + "." + m[2] + (m[3] or "")
-        name = f"bourdon-{a.release}{suffix}.fwsc"
+        name = f"skirl-{a.release}{suffix}.fwsc"
     fm1pkg_make.SDK = a.sdk
     for rel, sha in SDK_SHA256.items():          # fail early without the SDK
         if hashlib.sha256(fm1pkg_make.sdk_file(rel)).hexdigest() != sha:

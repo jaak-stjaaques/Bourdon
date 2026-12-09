@@ -1,12 +1,12 @@
-# BOURDON operator manual
+# SKIRL operator manual
 
 ## The idea in one minute
 
-<p align="center"><img src="screenshots/boot.png" width="320" alt="The boot screen: three long steady lines in gold, copper and violet, a dotted honey flight path above them ending in a small bumblebee"></p>
+<p align="center"><img src="screenshots/boot.png" width="320" alt="The boot screen: three long steady lines in gold, copper and violet, above them one long honey note whose vibrato grows, breaking into dots that fade away"></p>
 
-BOURDON is a synth you **play like a bagpipe**, without sounding like one. A bagpipe is two things at once: a
+SKIRL is a synth you **play like a bagpipe**, without sounding like one. A bagpipe is two things at once: a
 **chanter**, the pipe that plays the melody, one note at a time, and **drones**, pipes that hold one or more notes under
-everything, as long as there is air in the bag. BOURDON keeps that way of playing and gives it synth engines instead
+everything, as long as there is air in the bag. SKIRL keeps that way of playing and gives it synth engines instead
 of reeds.
 
 ```
@@ -15,11 +15,11 @@ of reeds.
                       SEL: the BAG ─► DRONE 1, 2, 3 (tuned to the key) ─────────────┴─► ECHO ───────────┘
 ```
 
-*Bourdon* is the French word for a drone, in organs and in pipes. It is also the word for a bumblebee.
+*Skirl* is the old Scots word for the high, wailing sound of the pipes.
 
 ## What a bagpipe does that you might not expect
 
-BOURDON copies these, because they are what make piping sound like piping:
+SKIRL copies these, because they are what make piping sound like piping:
 
 - **It never stops.** The air goes on as long as the bag is full: a piper cannot stop a note to separate two notes. So
   pipers put **grace notes** in front of their notes: tiny, very short notes, usually higher, that make each new note

@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
-/* BOURDON's sound. Everything here runs in the audio interrupt (or is set up for it by the main loop).
+/* SKIRL's sound. Everything here runs in the audio interrupt (or is set up for it by the main loop).
  *
  *   THE CHANTER   the melody: one voice, as on a real chanter (the newest key wins; the keys underneath come back when
  *                 you let go). Every new note can come with an ORNAMENT: short grace notes in the scale, played before
@@ -19,7 +19,7 @@
  *
  * Every number is an integer (no FPU): pitches in 1/256 semitone (Q8), levels Q15 (32768 = 1.0). The control rate is a
  * block of 16 frames; the voices run at the full 44.1 kHz. */
-#include "bourdon_tables.h"
+#include "skirl_tables.h"
 
 #define SUB 16u
 #define Q15 32767
@@ -468,7 +468,7 @@ static uint32_t drone_rnd = 0xACE1u;
 static int32_t drone_air[ND];
 static uint32_t bag_t;                          /* blocks since the bag was filled */
 
-static void bourdon_block(int32_t *out, uint32_t frames)
+static void skirl_block(int32_t *out, uint32_t frames)
 {
     /* ---- the events from the main loop */
     while (nq_r != nq_w) {

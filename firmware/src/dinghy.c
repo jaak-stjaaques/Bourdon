@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
-/* BOURDON: an FM-1 firmware on Dinghy. A synth played like a bagpipe, but not sounding like one: a chanter (the melody,
+/* SKIRL: an FM-1 firmware on Dinghy. A synth played like a bagpipe, but not sounding like one: a chanter (the melody,
  * one note at a time, with grace notes in front of its notes) over three drones tuned the way pipes from around the
  * world tune them. SEL fills the bag: the drones strike in. The scale comes last, and can be switched off.
  *
@@ -16,11 +16,11 @@
  *   SEL   the BAG: fill it (the drones strike in) or empty it (they wail out)
  *   SELECT the EDIT page.  ALGORITHM the engine of the part on it.  PRESETS the sounds.  SAVE into a USER slot
  *
- * The files: bourdon.h (the chanter, the drones, the engines, the space, the limiter; the audio interrupt), scale.h
+ * The files: skirl.h (the chanter, the drones, the engines, the space, the limiter; the audio interrupt), scale.h
  * (the scales), this file (the pipes, the keys, the sounds, the motion lanes, the pages). platform.c and the kit_*.h
  * are Dinghy's. */
 #include <stdint.h>
-#define APP_NAME "BOURDON"
+#define APP_NAME "SKIRL"
 static void app_idle(void);
 static void clock_rt(uint32_t st);
 #define LCD_IDLE app_idle                       /* while the screen's DMA runs: MIDI in */
@@ -35,7 +35,7 @@ static void clock_rt(uint32_t st);
 #endif
 
 #include "kit_clock.h"
-#include "bourdon.h"
+#include "skirl.h"
 #include "scale.h"
 
 static void live_note(uint32_t on, uint32_t note, uint32_t vel);
@@ -51,7 +51,7 @@ static void midi_cc(uint32_t n, uint32_t v);
 static void app_audio(int32_t *out, uint32_t frames)
 {
     clock_audio(frames);
-    bourdon_block(out, frames);
+    skirl_block(out, frames);
     int32_t vol = midi_vol_q15();
     for (uint32_t i = 0; i < 2u * frames; i++) out[i] = (out[i] * (vol >> 2)) >> 13;
 }
@@ -569,10 +569,10 @@ static void midi_cc(uint32_t n, uint32_t v)
 
 /* -------------------------------------------------------------------------------------------- the screen
  * As LOOPHEADS, BUOY, SWELL, SINEFX, LARSEN: IBM Plex Mono, the title and the battery on top, the SOUND LINE under it on
- * every page, a picture, the four knobs numbered underneath, a hint at the bottom. BOURDON's colours: honey for the
+ * every page, a picture, the four knobs numbered underneath, a hint at the bottom. SKIRL's colours: honey for the
  * instrument, a colour each for the drones, sky for the chanter, moss for its partner. */
 #include "ui_font.h"
-#include "bourdon_boot_logo.h"
+#include "skirl_boot_logo.h"
 
 #define C_BG RGB(17, 21, 29)
 #define C_INK RGB(236, 230, 214)
@@ -1257,7 +1257,7 @@ static uint8_t button_page(uint32_t button)
 static const char *page_title(uint8_t page, char *b)
 {
     switch (page) {
-    case P_HOME: return "BOURDON";
+    case P_HOME: return "SKIRL";
     case P_FX: return "SPACE";
     case P_EDIT: put_str(put_str(b, "EDIT  "), part_names[sel % 3u]); return b;
     case P_ENV: return "ENV  CHANTER";
