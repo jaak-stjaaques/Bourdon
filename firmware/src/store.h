@@ -18,7 +18,7 @@
 #include <stdint.h>
 
 #ifndef STORE_MAGIC
-#define STORE_MAGIC 0x4E445242u                 /* "BRDN": BOURDON's own (slots: "SLOT") */
+#define STORE_MAGIC 0x4C524B53u                 /* "SKRL": SKIRL's own (slots: "SLOT") */
 #endif
 #define NBLOB 8u                                /* blobs: one 4 KiB sector each */
 #define NSLOT 8u                                /* slots: SLOT_SECT sectors each, for something bigger (samples, songs) */

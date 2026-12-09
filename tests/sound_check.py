@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-only
-"""BOURDON's sound check: the firmware on the computer (the host build), driven through the FM-1's panel.
+"""SKIRL's sound check: the firmware on the computer (the host build), driven through the FM-1's panel.
 
   python3 tests/sound_check.py
 

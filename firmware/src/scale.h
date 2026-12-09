@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
-/* BOURDON's scale stage (from BUOY): the very last thing before the chanter. Scale 0, PIPE'S OWN, is the chanter scale
+/* SKIRL's scale stage (from BUOY): the very last thing before the chanter. Scale 0, PIPE'S OWN, is the chanter scale
  * of the PIPE chosen on HOME, cents and all (dinghy.c writes it); the rest are BUOY's.
  * The ARP, the SEQ and the keys only deal in "steps" (0 = the root, 1 = the next note of the scale, ...). Here a
  * step becomes a pitch. A change of scale or key (GLO) moves everything at once: recordings, held drones too.

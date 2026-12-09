@@ -5,7 +5,7 @@
     "experimental"
   ],
   "play": "https://joakimeriksson.github.io/fm1-emu/",
-  "cheat": "https://github.com/jaak-stjaaques/Bourdon/blob/main/docs/OPERATOR-MANUAL.md",
+  "cheat": "https://github.com/jaak-stjaaques/Skirl/blob/main/docs/OPERATOR-MANUAL.md",
   "image": "docs/fmhub-card.png",
   "color": "#F6BE40",
   "sounds": "presets"

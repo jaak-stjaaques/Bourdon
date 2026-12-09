@@ -1,4 +1,4 @@
-# The screenshots of docs/screenshots and the hub card: tests/run_host.sh tests/scripts/shots.txt (BOURDON)
+# The screenshots of docs/screenshots and the hub card: tests/run_host.sh tests/scripts/shots.txt (SKIRL)
 # boot 900, home 2600, edit (chanter) 3300, edit (drones) 3700, tuning 4100, env 4500, fx 4900, lfo 5500, arp 6600,
 # seq (notes and motion) 13000, glo 13400, glo 2 13700
 # buttons: 0 OCT- 1 OCT+ 2 FX 3 SEL 4 ENV 5 LFO 6 EDIT 7 GLO 8 HOME 9 SAVE 10 ARP 11 SEQ 12 PLAY 13 REC

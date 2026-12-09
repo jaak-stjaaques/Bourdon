@@ -1,7 +1,7 @@
-# BOURDON
+# SKIRL
 
 <p align="center">
-  <img src="docs/screenshots/boot.png" width="320" alt="BOURDON boot screen: three long steady lines in gold, copper and violet, a dotted honey flight path above them ending in a small bumblebee">
+  <img src="docs/screenshots/boot.png" width="320" alt="SKIRL boot screen: three long steady lines in gold, copper and violet, a dotted honey melody above them that climbs into a cry">
   <img src="docs/screenshots/home.png" width="320" alt="HOME page: three drones filling with air, each its note; the pipe's name and country; the chanter's note and its finger holes; PIPE, DRONES, CHANTER, ORNAMENT">
 </p>
 <p align="center">
@@ -12,9 +12,9 @@
 > [!WARNING]
 > Tested on a real FM-1, but use at your own risk.
 
-BOURDON is a synth you **play like a bagpipe**, without sounding like one, on the **M‑VAVE FM‑1**: a **chanter** (the
-melody, one note at a time) over **three drones**, with synth engines instead of reeds. *Bourdon*: a drone, and a
-bumblebee.
+SKIRL is a synth you **play like a bagpipe**, without sounding like one, on the **M‑VAVE FM‑1**: a **chanter** (the
+melody, one note at a time) over **three drones**, with synth engines instead of reeds. *Skirl*: the high, wailing
+sound of the pipes.
 
 - **The bag**: **SEL** fills it, the drones strike in one after the other, rising into tune. SEL again: they sag and
   wail out.
@@ -38,20 +38,20 @@ bumblebee.
 
 [Read the operator manual](docs/OPERATOR-MANUAL.md) · [Credits and licenses](LICENSING.md) · [Changelog](CHANGELOG.md)
 
-**Version 0.0.1** builds as `bourdon_0.0.1.fwsc` (on the `build` branch; a tagged release: `bourdon-0.0.1.fwsc`). The
+**Version 0.0.1** builds as `skirl_0.0.1.fwsc` (on the `build` branch; a tagged release: `skirl-0.0.1.fwsc`). The
 host tests and the sound check pass.
 
 ## Build
 
-BOURDON builds like [Dinghy](https://github.com/zvenson/dinghy), the platform it is written on: Python 3 with Pillow,
+SKIRL builds like [Dinghy](https://github.com/zvenson/dinghy), the platform it is written on: Python 3 with Pillow,
 the JieLi toolchain (`tools/get_toolchain.sh`) and three files of the JieLi AC79 SDK, then `sh build.sh` (macOS:
-through Docker). `sh tests/run_host.sh` runs BOURDON on your computer: the screens as PNG, the sound as WAV;
+through Docker). `sh tests/run_host.sh` runs SKIRL on your computer: the screens as PNG, the sound as WAV;
 `python3 tests/sound_check.py` checks the tuning, the grace notes, the bag, every sound and the worst case. Every push to
 `main` builds the package on GitHub and leaves it on the `build` branch.
 
 ## Credits
 
-BOURDON is written on [Dinghy](https://github.com/zvenson/dinghy) by zvenson (its platform, MIDI clock sync, MIDI,
+SKIRL is written on [Dinghy](https://github.com/zvenson/dinghy) by zvenson (its platform, MIDI clock sync, MIDI,
 mirror and backup kit), which carries the [Felucca](https://github.com/hugelton/Felucca) and
 [SLOOP](https://github.com/isod89/sloop-fm1) platform work, as [LARSEN](https://github.com/jaak-stjaaques/Larsen) has
 it. The scales, the ARP, the SEQ, the motion lanes and the look of the pages come from LARSEN,

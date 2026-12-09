@@ -1,23 +1,23 @@
 # Licensing
 
-BOURDON and its Dinghy foundation are free software under the GNU General Public License, version 3 only (`GPL-3.0-only`, full text in
+SKIRL and its Dinghy foundation are free software under the GNU General Public License, version 3 only (`GPL-3.0-only`, full text in
 `LICENSE`). You may use, study, change and share it. If you give someone a firmware built from it, give them its
 complete source under the same licence too.
 
-## BOURDON
+## SKIRL
 
-- The app (`firmware/src/dinghy.c`): the pipes, the keys, the pages; the sound (`firmware/src/bourdon.h`): the chanter
+- The app (`firmware/src/dinghy.c`): the pipes, the keys, the pages; the sound (`firmware/src/skirl.h`): the chanter
   and its ornaments, the partner, the drones and the bag, the four engines, the space, the limiter;
   `tools/gen_tables.py`, `tools/gen_boot_logo.py`, `tools/make_card.py`, `tests/sound_check.py`, the docs and the
   screens: jaak-stjaaques, written with Claude (Anthropic).
 - From the same author's **LARSEN** (and through it **SINEFX**, **SWELL**, **LOOPHEADS**, **BUOY**): the 48 scales
-  (`scale.h`, to which BOURDON adds PIPE'S OWN), the IBM Plex Mono screen font (`ui_font.h`, `tools/gen_ui_font.py`),
+  (`scale.h`, to which SKIRL adds PIPE'S OWN), the IBM Plex Mono screen font (`ui_font.h`, `tools/gen_ui_font.py`),
   the text drawing over a colour in `gfx.c`, the page layout, the ARP, the SEQ and its motion lanes, the echo and the
   limiter, and the main loop's way of drawing only what changed.
 - The ideas it plays with belong to everyone: the bagpipes of Scotland, Ireland, Galicia, Bulgaria, Italy,
   Northumbria, France, Sweden, Bohemia, Slovakia, Punjab, Tunisia and the Aegean, their pipers and their ornaments;
   wavefolding, the formant (VOSIM-like) pulse, the supersaw swarm, FM; the Schroeder reverb.
-- The boot screen is [three steady lines and a bumblebee's flight above them](assets/bourdon-boot.png)
+- The boot screen is [three steady lines and a melody that climbs into a cry above them](assets/skirl-boot.png)
   (`assets/logo.png`), drawn by `tools/gen_boot_logo.py`; it replaces Dinghy's logo.
 
 ## Who made what (Dinghy)
@@ -30,7 +30,7 @@ complete source under the same licence too.
 | The update loader's screen: `firmware/loader/ldr_screen.c`, `tests/ldr_screen_test.c` | Copyright (C) 2026 zvenson (from OberVave, the Firmware Hub's look); the idea, a loader that draws, its 5 x 7 letters and the order of things from [Skiff](https://github.com/illuminus5/skiff) by illuminus5, GPL-3.0 |
 | From OberVave: the storage (blobs, slots), `LCD_IDLE`, the SMK-37 wiring of `platform.c`, `store.h`, the pad event queue in `smk_input.h`, `tests/smk_flash_test.c`, `tests/run_tests.sh`, the CI workflow | Copyright (C) 2026 zvenson |
 | From OberVave (0.6): `firmware/src/kit_clock.h` (the MIDI clock lock), `kit_midi.h`, `kit_backup.h`, `kit_link.h`, `kit_mirror.h` and the mirror hooks in `lcd.c`, `MIDI_RT_HOOK` in `usb.c` and `midi_uart.c`; `tests/clock_sync_test.py`, `tests/backup_test.c` | Copyright (C) 2026 zvenson; the backup asked for by dmochen (zvenson/obervave#15) |
-| The wiring `platform.c`, the host mode `tests/`, Dinghy's own docs (`docs/API.md`, `RULES.md`, `SMK37.md`, `MAKE-IT-YOURS.md`); Dinghy's sine app, which SWELL's, SINEFX's, LARSEN's and then BOURDON's `dinghy.c` replaced | zvenson |
+| The wiring `platform.c`, the host mode `tests/`, Dinghy's own docs (`docs/API.md`, `RULES.md`, `SMK37.md`, `MAKE-IT-YOURS.md`); Dinghy's sine app, which SWELL's, SINEFX's, LARSEN's and then SKIRL's `dinghy.c` replaced | zvenson |
 
 ## Third-party material
 
@@ -44,4 +44,4 @@ complete source under the same licence too.
 ## Trademarks
 
 "Felucca" and "Hügelton Instruments" are names of Hügelton Instruments; "M-VAVE", "FM-1", "SMK-37" and "MKE-P37"
-belong to their owners. BOURDON and Dinghy are not made or endorsed by them.
+belong to their owners. SKIRL and Dinghy are not made or endorsed by them.
