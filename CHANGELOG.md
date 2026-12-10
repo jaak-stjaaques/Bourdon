@@ -2,6 +2,16 @@
 
 ## 0.0.2
 
+The first release of SKIRL, tested on a real FM-1: a synth played like a bagpipe, not sounding like one. A chanter with
+grace notes in front of its notes (GRACE, DOUBLING, CUT, TAP, ROLL, BIRL, CLOSED, RANDOM) over three drones; SEL fills
+the bag and the drones strike in, one after the other, and wail out when it empties. 13 pipes from around the world
+(HIGHLAND, UILLEANN, GAITA, GAIDA, ZAMPOGNA, SMALLPIPES, MUSETTE, SACKPIPA, DUDY, GAJDY, MASHAK, MEZWED, TSAMBOUNA) set the
+drones, the key, the concert pitch and the chanter scale. Four engines (FOLD, FORMANT, SWARM, FM), a partner chanter,
+PURE intonation, drone BEAT, 49 scales applied last (or off), a reverb and a tempo echo, an LFO, the ARP, a SEQ with
+motion lanes, 8 sounds. See [the operator manual](docs/OPERATOR-MANUAL.md).
+
+New since 0.0.1:
+
 - **The keyboard on the GLO page chooses the KEY**: the drones retune, and the SEQ and the ARP move into the new key
   (the nearest way). The keys play no notes on GLO.
 - **ARP LATCH**: hold ARP. Let go of the keys and the arpeggio goes on; the next notes start a new one. Saved with the
