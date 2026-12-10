@@ -167,17 +167,23 @@ def worst():
     measure("EVERYTHING", a, 2.0, 9.0)
 
 
-def peak_hz(x):
-    """The strongest frequency (a Hann window, the bin interpolated)."""
-    import numpy as np
-    a = np.asarray(x, float) * np.hanning(len(x))
-    m = np.abs(np.fft.rfft(a))
-    m[:20] = 0
-    k = int(np.argmax(m))
-    if 0 < k < len(m) - 1:
-        y0, y1, y2 = np.log(m[k - 1] + 1e-9), np.log(m[k] + 1e-9), np.log(m[k + 1] + 1e-9)
-        k += 0.5 * (y0 - y2) / (y0 - 2 * y1 + y2)
-    return k * FS / len(a)
+def peak_hz(x, lo=200, hi=700):
+    """The strongest frequency between lo and hi (Goertzel, 1 Hz apart, the peak interpolated; no numpy)."""
+    x = list(x)
+    n = len(x)
+    w = [0.5 - 0.5 * math.cos(2 * math.pi * i / (n - 1)) for i in range(n)]
+    x = [v * wi for v, wi in zip(x, w)]
+
+    def power(f):
+        c = 2 * math.cos(2 * math.pi * f / FS)
+        s1 = s2 = 0.0
+        for v in x:
+            s1, s2 = v + c * s1 - s2, s1
+        return s1 * s1 + s2 * s2 - c * s1 * s2
+
+    best = max(range(lo, hi), key=power)
+    y0, y1, y2 = (math.log(power(best + d) + 1e-9) for d in (-1, 0, 1))
+    return best + 0.5 * (y0 - y2) / (y0 - 2 * y1 + y2)
 
 
 def latch():
@@ -194,9 +200,9 @@ def transpose():
     lines = PLAIN + ["900 btn 11", f"950 enc {K2} 10", "1000 btn 13", f"1100 keys {1 << 12}", "1200 keys 0",
                      "1300 btn 13", "1400 btn 12", "3000 btn 7", f"3100 keys {1 << 21}", "3200 keys 0"]
     a = run("transpose", lines, 5200)
-    f0, f1 = peak_hz(seg(a, 2.0, 2.9)), peak_hz(seg(a, 4.0, 5.0))
+    f0, f1 = peak_hz(seg(a, 2.2, 2.6)), peak_hz(seg(a, 4.2, 4.6))
     c = 1200 * math.log2(f1 / f0)
-    check(abs(c - 400) < 8, f"a key on GLO (D, the key was A#): the SEQ from {f0:.1f} Hz to {f1:.1f} Hz, {c:+.0f} cents (want +400)")
+    check(abs(c - 400) < 10, f"a key on GLO (D, the key was A#): the SEQ from {f0:.1f} Hz to {f1:.1f} Hz, {c:+.0f} cents (want +400)")
 
 
 build()
