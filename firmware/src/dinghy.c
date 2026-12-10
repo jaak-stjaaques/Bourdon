@@ -172,7 +172,8 @@ static int32_t snap_pitch(int32_t note)
     if (!set.snap) return finish_pitch(note * 256);
     return finish_pitch(scale_step_pitch(scale_note_step(note)));
 }
-static int32_t seq_pitch_of(uint8_t note) { return snap_pitch(note); }
+static int8_t xpose;                            /* GLO: the keys moved the key by this (the SEQ and the ARP follow) */
+static int32_t seq_pitch_of(uint8_t note) { return snap_pitch(note + xpose); }
 /* (the ISR: an ornament's graces, the partner) STEPS of the scale from a note; always in the scale, even with it off */
 static int32_t step_pitch_from(uint8_t note, int32_t steps) { return finish_pitch(scale_step_pitch(scale_note_step(note) + steps)); }
 static int32_t tonic_ref(void) { return (60 + set.key) * 256 + set.concert * 256 / 100; }   /* the tonic: C4 .. B4 */
@@ -193,7 +194,7 @@ enum {
     PR_ATK, PR_REL, PR_GRACE, PR_LETGO,
     PR_SPACE, PR_REVERB, PR_ECHO_TIME, PR_ECHO,
     PR_LFO_TGT, PR_LFO_RATE, PR_LFO_DEPTH, PR_LFO_SHAPE, PR_LFO_ON,
-    PR_ARP_PAT, PR_ARP_RATE, PR_ARP_OCT, PR_ARP_GATE, PR_ARP_ON,
+    PR_ARP_PAT, PR_ARP_RATE, PR_ARP_OCT, PR_ARP_GATE, PR_ARP_ON, PR_ARP_LATCH,
     NPARAM
 };
 static const char *const echo_time_names[] = {"1/16", "1/8", "1/8 D", "1/4", "1/4 D", "1/2"};
@@ -208,7 +209,7 @@ static const pdef_t pdef[NPARAM] = {
     {0, 100, 2}, {0, 100, 2}, {0, 100, 2}, {0, LET_GOS - 1, 1},
     {0, 100, 2}, {0, 100, 2}, {0, ECHO_TIMES - 1, 1}, {0, 100, 2},
     {0, LFO_TARGETS - 1, 1}, {0, 100, 2}, {0, 100, 2}, {0, LFO_SHAPES - 1, 1}, {0, 1, 1},
-    {0, ARP_PATTERNS - 1, 1}, {0, ARP_RATES - 1, 1}, {1, 3, 1}, {5, 100, 5}, {0, 1, 1},
+    {0, ARP_PATTERNS - 1, 1}, {0, ARP_RATES - 1, 1}, {1, 3, 1}, {5, 100, 5}, {0, 1, 1}, {0, 1, 1},
 };
 static uint8_t param_discrete(uint8_t id) { return pdef[id].hi - pdef[id].lo < 25u; }
 
@@ -223,7 +224,7 @@ static const uint8_t defaults[NPARAM] = {
     6, 22, 30, LG_GROUND,
     50, 30, 3, 0,
     LT_VIBRATO, 50, 12, LS_SINE, 0,
-    AP_UP, 4, 1, 60, 0,
+    AP_UP, 4, 1, 60, 0, 0,
 };
 
 #define FACTORY 8u
@@ -325,6 +326,26 @@ static void pipe_choose(uint8_t p)              /* PIPE turned by hand: the pipe
 
 static void midi_program(uint32_t p) { preset_load((uint8_t)(p % (FACTORY + USERS))); }
 
+static const char *say_glo_key(char *msg);
+static void glo_key(uint8_t note)               /* a key on the GLO page: the new KEY; the SEQ and the ARP move with it */
+{
+    int32_t pc = note % 12, d = (pc - (int32_t)set.key + 18) % 12 - 6;   /* (the nearest way: -6 .. +5) */
+    set.key = (uint8_t)pc;
+    xpose = (int8_t)(xpose + d);
+    if (xpose > 12) xpose -= 12;                /* (within an octave either way) */
+    if (xpose < -12) xpose += 12;
+    scale_apply();
+    held_publish();
+}
+static const char *say_glo_key(char *unused)    /* "KEY E  SEQ ARP +4" */
+{
+    static char m[32];
+    (void)unused;
+    char *p = put_str(put_str(m, "KEY "), pc_names[set.key % 12u]);
+    if (xpose) put_num(put_str(p, "  SEQ ARP "), xpose, 1);
+    return m;
+}
+
 /* ------------------------------------------------------------------------------------- the derived settings */
 static uint32_t blocks_of(uint32_t ms) { uint32_t b = ms * 2756u / 1000u; return b ? b : 1u; }
 static uint32_t lfo_mhz(void)                   /* 0.02 .. 10 Hz, in thousandths */
@@ -410,7 +431,7 @@ static uint8_t bag_full;
 static void held_publish(void)
 {
     held_pub.n = 0;                             /* (the ISR may see it half done: a note short for a block) */
-    for (uint8_t i = 0; i < held_n; i++) { held_pub.note[i] = held_note[i]; held_pub.pitch[i] = (int16_t)snap_pitch(held_note[i]); }
+    for (uint8_t i = 0; i < held_n; i++) { held_pub.note[i] = held_note[i]; held_pub.pitch[i] = (int16_t)snap_pitch(held_note[i] + xpose); }
     held_pub.n = held_n;
     held_seq++;
 }
@@ -427,13 +448,40 @@ static void held_remove(uint8_t note)
     held_publish();
 }
 
+/* The notes down right now (the keys and MIDI). With the ARP LATCHed, letting go keeps the notes in the ARP; the first
+ * note after all are up starts a new set. */
+static uint8_t down_map[128 / 8];
+static uint32_t down_count(void)
+{
+    uint32_t n = 0;
+    for (uint32_t i = 0; i < sizeof down_map; i++) for (uint8_t b = down_map[i]; b; b &= (uint8_t)(b - 1u)) n++;
+    return n;
+}
+static void arp_take(uint8_t on, uint8_t note)
+{
+    uint8_t was_down = (down_map[note / 8u] >> (note % 8u)) & 1u;
+    if (on && pat.v[PR_ARP_LATCH] && !down_count()) { held_n = 0; held_publish(); }
+    if (on) down_map[note / 8u] |= (uint8_t)(1u << (note % 8u));
+    else down_map[note / 8u] &= (uint8_t)~(1u << (note % 8u));
+    if (on) held_add(note);
+    else if (was_down && !pat.v[PR_ARP_LATCH]) held_remove(note);
+}
+static void arp_unlatch(void)                   /* LATCH off: the notes no longer held go */
+{
+    uint8_t keep[HELD_MAX], n = 0;
+    for (uint8_t i = 0; i < held_n; i++) if ((down_map[held_note[i] / 8u] >> (held_note[i] % 8u)) & 1u) keep[n++] = held_note[i];
+    for (uint8_t i = 0; i < n; i++) held_note[i] = keep[i];
+    held_n = n;
+    held_publish();
+}
+
 static void seq_record(uint8_t note);
 static void play(uint8_t on, uint8_t note)      /* a key or MIDI, through the ARP when it is on */
 {
     uint32_t ch_out = midi_out_ch();
     if (on) midi_send(0x90u | ch_out, note, 100u);
     else midi_send(0x80u | ch_out, note, 0);
-    if (pat.v[PR_ARP_ON]) { if (on) held_add(note); else held_remove(note); }
+    if (pat.v[PR_ARP_ON]) arp_take(on, note);
     else note_send(on, note, snap_pitch(note), 0);
     if (on && rec_on) seq_record(note);
 }
@@ -441,6 +489,7 @@ static void play(uint8_t on, uint8_t note)      /* a key or MIDI, through the AR
 static void all_off(void)
 {
     held_n = 0;
+    for (uint32_t i = 0; i < sizeof down_map; i++) down_map[i] = 0;
     held_publish();
     note_send(2, 0, 0, 0);
 }
@@ -550,7 +599,7 @@ static void live_note(uint32_t on, uint32_t note, uint32_t vel)
     note &= 127u;
     if (on) midi_held[note / 8u] |= (uint8_t)(1u << (note % 8u));
     else midi_held[note / 8u] &= (uint8_t)~(1u << (note % 8u));
-    if (pat.v[PR_ARP_ON]) { if (on) held_add((uint8_t)note); else held_remove((uint8_t)note); }
+    if (pat.v[PR_ARP_ON]) arp_take((uint8_t)on, (uint8_t)note);
     else note_send((uint8_t)on, (uint8_t)note, snap_pitch((int32_t)note), 0);
     if (on && rec_on) seq_record((uint8_t)note);
 }
@@ -612,10 +661,12 @@ static void ui_row(uint32_t knob, const char *label, const char *value, uint16_t
 {
     char n[3] = {(char)('1' + knob), ' ', 0};
     cv_begin(UI_WIDTH, UI_BODY.h, C_BG);
-    if (*label) {
+    if (*label || *value) {                     /* (no label: a long value, the whole row its own) */
         int32_t x = cv_text(0, 0, &UI_BODY, n, C_OFF, C_BG);
-        cv_text(x, 0, &UI_BODY, label, C_INK, C_BG);
-        cv_text((int32_t)UI_WIDTH - text_w(&UI_BODY, value), 0, &UI_BODY, value, value_colour, C_BG);
+        if (*label) x = cv_text(x, 0, &UI_BODY, label, C_INK, C_BG);
+        int32_t w = text_w(&UI_BODY, value);
+        if (w <= (int32_t)UI_WIDTH - x) cv_text((int32_t)UI_WIDTH - w, 0, &UI_BODY, value, value_colour, C_BG);
+        else cv_text((int32_t)UI_WIDTH - text_w(&UI_SMALL, value), ((int32_t)UI_BODY.h - (int32_t)UI_SMALL.h) / 2, &UI_SMALL, value, value_colour, C_BG);
     }
     cv_blit(UI_LEFT, ROW_Y + knob * ROW_H);
 }
@@ -1262,7 +1313,7 @@ static const char *page_title(uint8_t page, char *b)
     case P_EDIT: put_str(put_str(b, "EDIT  "), part_names[sel % 3u]); return b;
     case P_ENV: return "ENV  CHANTER";
     case P_LFO: return pat.v[PR_LFO_ON] ? "LFO  ON" : "LFO  OFF";
-    case P_ARP: return pat.v[PR_ARP_ON] ? "ARP  ON" : "ARP  OFF";
+    case P_ARP: return !pat.v[PR_ARP_ON] ? "ARP  OFF" : pat.v[PR_ARP_LATCH] ? "ARP  LATCH" : "ARP  ON";
     case P_SEQ: return rec_on ? "SEQ  REC" : clk_run ? "SEQ  >" : "SEQ";
     default: return glo_page2 ? "GLO  2" : "GLO";
     }
@@ -1286,12 +1337,12 @@ static void draw_footer(uint8_t page)
     case P_EDIT: ui_footer("EDIT: CHANTER DRONES TUNING", C_OFF); break;
     case P_ENV: ui_footer("GRACE: HOW LONG EACH GRACE IS", C_OFF); break;
     case P_LFO: ui_footer("LFO: ON / OFF", C_OFF); break;
-    case P_ARP: ui_footer(pat.v[PR_ARP_ON] ? "ARP: OFF" : "ARP: ON", C_OFF); break;
+    case P_ARP: ui_footer(pat.v[PR_ARP_LATCH] ? "HOLD ARP: LATCH OFF" : "ARP: ON/OFF  HOLD: LATCH", C_OFF); break;
     case P_SEQ:
         ui_footer(rec_on ? (clk_run ? "TURN KNOBS: MOTION" : "REC: DONE   SEL: A REST") :
                   seq.n || lanes_used() ? "PLAY, THEN REC: KNOBS" : "REC: RECORD NOTES", rec_on ? C_RED : C_OFF);
         break;
-    default: ui_footer(glo_page2 ? "GLO: KEY AND SCALE" : "GLO: TEMPO, CONCERT, MIDI", C_OFF); break;
+    default: ui_footer(glo_page2 ? "GLO: KEY AND SCALE" : "KEYS: THE KEY  GLO: PAGE 2", C_OFF); break;
     }
 }
 
@@ -1411,6 +1462,12 @@ static void app_main(void)
             if ((held_b & bit) && !(long_done & bit) && now - held_since[i] >= LONG_MS && !(b & bit)) {
                 if (i == BTN_SEQ && page == P_SEQ) { long_done |= bit; seq.n = 0; say("SEQ NOTES CLEARED"); }
                 if (i == BTN_REC) { long_done |= bit; motion_clear(); say("MOTION CLEARED"); }
+                if (i == BTN_ARP) {
+                    long_done |= bit;
+                    pat.v[PR_ARP_LATCH] = !pat.v[PR_ARP_LATCH];
+                    if (pat.v[PR_ARP_LATCH]) { pat.v[PR_ARP_ON] = 1; say("ARP LATCH: LET GO, IT PLAYS ON"); }
+                    else { arp_unlatch(); say("ARP LATCH OFF"); }
+                }
             }
             if ((rel & bit) && !(long_done & bit)) {
                 if (i == BTN_EDIT && (was_on_page & bit)) sel = (uint8_t)((sel + 1u) % 3u);
@@ -1478,7 +1535,10 @@ static void app_main(void)
         for (uint32_t k = 0; k < 27u; k++) {
             int32_t note = lowest_note() + (int32_t)k;
             if (up >> k & 1u) play(0, (uint8_t)note);
-            if (down >> k & 1u) play(1, (uint8_t)note);
+            if (down >> k & 1u) {
+                if (page == P_GLO) { glo_key((uint8_t)note); say(say_glo_key(msg)); }   /* (GLO: the keys choose the KEY) */
+                else play(1, (uint8_t)note);
+            }
         }
 
         midi_poll(0);

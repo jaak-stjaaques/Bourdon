@@ -31,14 +31,14 @@ sound of the pipes.
   the drones in pure intervals: no beating), **CONCERT** (±50 cents).
 - **The scale comes last, and can be switched off**: 49 scales (the first, PIPE'S OWN, is the pipe's chanter scale); OFF,
   every key plays exactly the note it is.
-- A reverb from a room to a glen and a tempo echo; an LFO (VIBRATO, TIMBRE, DRONES, BEAT, SQUEEZE the bag); the ARP; a
+- A reverb from a room to a glen and a tempo echo; an LFO (VIBRATO, TIMBRE, DRONES, BEAT, SQUEEZE the bag); the ARP (LATCH it: hold ARP); a
   32-step SEQ with 4 lanes of recorded knob moves; 8 sounds and 8 USER slots. Every button does what it says; one page
   each.
 - **Dinghy inside**: MIDI clock sync, MIDI in and out, USB audio, FM‑1 Mirror, the backup page.
 
 [Read the operator manual](docs/OPERATOR-MANUAL.md) · [Credits and licenses](LICENSING.md) · [Changelog](CHANGELOG.md)
 
-**Version 0.0.1** builds as `skirl_0.0.1.fwsc` (on the `build` branch; a tagged release: `skirl-0.0.1.fwsc`). The
+**Version 0.0.2** builds as `skirl_0.0.2.fwsc` (on the `build` branch; a tagged release: `skirl-0.0.2.fwsc`). The
 host tests and the sound check pass.
 
 ## Build

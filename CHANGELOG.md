@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.0.2
+
+- **The keyboard on the GLO page chooses the KEY**: the drones retune, and the SEQ and the ARP move into the new key
+  (the nearest way). The keys play no notes on GLO.
+- **ARP LATCH**: hold ARP. Let go of the keys and the arpeggio goes on; the next notes start a new one. Saved with the
+  sound.
+- GLO: the scales with long names (UKRAINIAN DORIAN, HARMONIC MINOR...) no longer blank their row.
+- The sound check: LATCH and the GLO keys too.
+
 ## 0.0.1
 
 The first SKIRL, on Dinghy (taken from LARSEN 0.0.1's platform). Named BOURDON until its release: another FM-1

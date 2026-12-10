@@ -11,6 +11,8 @@
   BAG       SEL fills the bag: the drones sound; SEL again: they wail out and fall silent
   SOUNDS    every factory sound, the bag full: a phrase of notes. LEVEL (RMS while it plays), PEAK, DC
   WORST     everything up: the levels, the folds, the partner, the space, the echo, the LFO on the bag; a fast arp
+  LATCH     hold ARP: the arpeggio goes on once the keys are let go
+  TRANSPOSE a key pressed on the GLO page moves the KEY, and the SEQ with it
 A scenario FAILS when PEAK > 17500 (the soft ceiling sits at 16000), the DC > 300, a pitch is off by more than 4 cents,
 a sound is silent, or the drones do not come and go with the bag. The WAVs: build/host/check/."""
 import array
@@ -165,11 +167,45 @@ def worst():
     measure("EVERYTHING", a, 2.0, 9.0)
 
 
+def peak_hz(x):
+    """The strongest frequency (a Hann window, the bin interpolated)."""
+    import numpy as np
+    a = np.asarray(x, float) * np.hanning(len(x))
+    m = np.abs(np.fft.rfft(a))
+    m[:20] = 0
+    k = int(np.argmax(m))
+    if 0 < k < len(m) - 1:
+        y0, y1, y2 = np.log(m[k - 1] + 1e-9), np.log(m[k] + 1e-9), np.log(m[k + 1] + 1e-9)
+        k += 0.5 * (y0 - y2) / (y0 - 2 * y1 + y2)
+    return k * FS / len(a)
+
+
+def latch():
+    print("LATCH")
+    base = PLAIN + ["1000 btn 10", "1050 btn 10"]
+    on = run("latch", base + ["1100 btndown 10", "1900 btnup 10", f"2000 keys {1 << 12}", "2300 keys 0"], 4500)
+    off = run("nolatch", base + [f"2000 keys {1 << 12}", "2300 keys 0"], 4500)
+    a, b = rms(seg(on, 3.0, 4.2)), rms(seg(off, 3.0, 4.2))
+    check(a > 300 and b < a / 50, f"hold ARP: the ARP plays on after the keys are let go (RMS {a:.0f}; unlatched, only the reverb tail: {b:.0f})")
+
+
+def transpose():
+    print("TRANSPOSE")
+    lines = PLAIN + ["900 btn 11", f"950 enc {K2} 10", "1000 btn 13", f"1100 keys {1 << 12}", "1200 keys 0",
+                     "1300 btn 13", "1400 btn 12", "3000 btn 7", f"3100 keys {1 << 21}", "3200 keys 0"]
+    a = run("transpose", lines, 5200)
+    f0, f1 = peak_hz(seg(a, 2.0, 2.9)), peak_hz(seg(a, 4.0, 5.0))
+    c = 1200 * math.log2(f1 / f0)
+    check(abs(c - 400) < 8, f"a key on GLO (D, the key was A#): the SEQ from {f0:.1f} Hz to {f1:.1f} Hz, {c:+.0f} cents (want +400)")
+
+
 build()
 pitch()
 grace()
 bag()
 sounds()
 worst()
+latch()
+transpose()
 print("\n" + ("ALL PASSED" if not fails else f"{len(fails)} FAILED"))
 sys.exit(1 if fails else 0)

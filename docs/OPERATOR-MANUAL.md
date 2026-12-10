@@ -56,9 +56,9 @@ SKIRL copies these, because they are what make piping sound like piping:
 | **ENV** | The chanter's ATTACK, RELEASE, GRACE (how long a grace note lasts), LET GO. |
 | **FX** | SPACE (the size of the room), REVERB (how much), ECHO TIME, ECHO (how much, and how many repeats). |
 | **LFO** | TARGET, RATE, DEPTH, SHAPE. LFO again: on / off. |
-| **ARP** | PATTERN, RATE, RANGE, GATE. ARP again: on / off. The ornament plays on every arpeggio note. |
+| **ARP** | PATTERN, RATE, RANGE, GATE. ARP again: on / off. **Hold ARP: LATCH**. The ornament plays on every arpeggio note. |
 | **SEQ** | The sequencer and the motion lanes. Hold SEQ: clear the notes. |
-| **GLO** | KEY, SCALE, SCALE ON / OFF, PURE. GLO again: TEMPO, CONCERT, MIDI CH, SYNC. |
+| **GLO** | KEY, SCALE, SCALE ON / OFF, PURE. GLO again: TEMPO, CONCERT, MIDI CH, SYNC. On GLO, the keys choose the KEY. |
 | **SEL** | **The BAG**: fill it (the drones strike in) or empty it (they wail out). The SEL light blinks while they come and go, and stays lit while the bag is full. While recording notes with the transport stopped: a rest. |
 | **OCT− / OCT+** | The keyboard's octave (−2 .. +2). The drones stay where they are. |
 | **PLAY** | Starts and stops the SEQ and the motion lanes. |
@@ -99,6 +99,10 @@ them afterwards. The tunings are approximations: real pipes differ from maker to
 <p align="center"><img src="screenshots/glo.png" width="320" alt="GLO: the key and the scale on a keyboard, PURE lit; KEY, SCALE, SCALE ON and PURE"> <img src="screenshots/glo2.png" width="320" alt="GLO 2: TEMPO, CONCERT, MIDI CH and SYNC"></p>
 
 - **KEY**: the tonic. The drones are tuned to it.
+- **The keyboard on GLO chooses the KEY** (on the GLO pages only: the keys play no notes there). Press E: the key is E.
+  The drones retune to it, and the **SEQ and the ARP move with it**, by the nearest way (up to 5 semitones up or 6 down),
+  as if you had played them in the new key. It makes little sense on a bagpipe, and it is fun: change the key while the
+  SEQ runs or the ARP is latched. The footer says how far they moved (KEY E  SEQ ARP +4).
 - **SCALE**: 49 scales. The first, **PIPE'S OWN**, is the chanter scale of the PIPE on HOME, with its own cents. The rest
   are BUOY's 48 (the classics, the modes, pentatonics, ragas, maqam-like, Japanese, just intonation...).
 - **SCALE ON / OFF**: ON, every key plays the nearest note of the scale (no wrong notes), and the scale is the very last
@@ -182,6 +186,11 @@ RANDOM).
 <p align="center"><img src="screenshots/arp.png" width="320" alt="ARP ON: the pattern going up; PATTERN, RATE, RANGE and GATE"></p>
 
 PATTERN, RATE, RANGE, GATE. **ARP again**: on / off. The ornament plays on every arpeggio note.
+
+**Hold ARP: LATCH** (the title says ARP  LATCH; it also turns the ARP on). Let go of the keys: the arpeggio goes on, and
+both your hands are free for the knobs. The next notes you play, once every key is up, start a new arpeggio; while you
+still hold a key, new keys join it. Hold ARP again: LATCH off (the notes you no longer hold stop). LATCH is saved with the
+sound.
 
 ## SEQ and the motion lanes
 
